@@ -1,0 +1,433 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>人物档案</title><style>
+*{box-sizing:border-box}html{background:#08090c;color:#c4c5ca;font-family:'Noto Serif SC','Songti SC',SimSun,serif}body{margin:0}main{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6vh 7vw;transition:background 1s}#archive{width:min(900px,100%);text-align:center;display:flex;flex-direction:column;gap:16px} .entry{font-size:16px;line-height:1.8;color:#96989f;white-space:pre-wrap;animation:arrive .7s both}#stage{width:min(1100px,100%);font-size:clamp(19px,2.5vw,40px);line-height:1.85;white-space:pre-wrap;text-align:center;transition:font-size .85s,opacity .5s,transform .85s;margin:24px 0}#stage.small{font-size:16px;transform:translateY(-12px);opacity:.65} .word{color:inherit;transition:all .7s}.lit,.word.lit{color:white;font-weight:bold;text-shadow:0 0 8px #fff,0 0 24px #b9d5ff}#float{position:fixed;z-index:5;pointer-events:none;font-size:clamp(32px,6vw,76px);font-weight:bold;color:#fff;text-shadow:0 0 12px white,0 0 38px #bad5ff;transform:translate(-50%,-50%);transition:left .9s,top .9s,opacity .6s;white-space:nowrap}button{font:inherit;color:#e6e7ed;background:#101217;border:1px solid #414650;border-radius:4px;padding:12px 24px;cursor:pointer;transition:.25s}button:hover,button:focus-visible{border-color:white;box-shadow:0 0 20px #a9c9ff35;color:white}button:disabled{opacity:.35;cursor:default}#next{margin:18px}#hint{font:12px sans-serif;letter-spacing:.18em;color:#858891}#names{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(18px,5vw,70px);margin:5vh 0;font-size:clamp(24px,4vw,48px)}#question{width:min(900px,100%);text-align:center;animation:arrive 1s both}#choices{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}#choices button{text-align:left;padding:20px}#choices small{display:block;font-size:14px;color:#a8abb5;margin-top:8px;line-height:1.6}#detail{text-align:left;line-height:1.9;margin-top:24px;border-top:1px solid #414650;padding:24px 0}#detail blockquote{white-space:pre-wrap;color:#b7b9c2;margin:18px 0;padding-left:16px;border-left:1px solid #626976}#detail input{width:100%;padding:12px;background:#11131a;color:white;border:1px solid #555;font:inherit} .hidden{display:none!important} @keyframes arrive{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}@media(max-width:600px){main{padding:5vh 5vw}#choices{grid-template-columns:1fr}.entry{font-size:14px}#stage{line-height:1.75}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+#story{width:min(1050px,100%);text-align:center;font-size:clamp(18px,2.1vw,28px);line-height:1.85}#story h1,#story h2{font-weight:400;letter-spacing:.08em}#story .actions{display:flex;justify-content:center;gap:24px;margin:36px 0;flex-wrap:wrap}.quote,.readingtext{white-space:pre-wrap;line-height:1.9;text-align:center}.readingtext{font-size:clamp(18px,2.3vw,36px);margin:28px 0;transition:font-size .65s,opacity .65s}.readingtext.shrink{font-size:16px;opacity:.65}.readarchive{max-height:34vh;overflow:auto;display:flex;flex-direction:column;gap:16px}.keywordhub{display:flex;justify-content:center;gap:clamp(12px,5vw,70px);flex-wrap:wrap;margin:60px 0}.keyword{background:transparent;border:none;font-size:clamp(25px,4vw,48px)}.keyword.spent{animation:shatter 1s both;pointer-events:none}.keyword.locked{opacity:.18;text-shadow:none}.subtle{color:#858891;font-size:15px}.profile{text-align:left;border:1px solid #383b45;padding:20px;margin:24px auto;max-width:540px}.timeline{position:fixed;right:2vw;top:25vh;display:flex;flex-direction:column;gap:12px;border-left:1px solid #777;padding-left:12px}.timeline button{border:none;background:transparent;text-align:left;font-size:14px}.timeline button:before{content:'●';margin-right:10px;color:white;text-shadow:0 0 9px white}@keyframes shatter{0%{opacity:1;filter:none}50%{opacity:.35;letter-spacing:.4em;filter:blur(2px)}100%{opacity:0;letter-spacing:.7em;filter:blur(9px)}}@media(max-width:850px){.timeline{position:static;max-width:220px;margin:25px auto}} .school-confirm{text-align:left;line-height:1.9;border-top:1px solid #414650;padding:24px 0 0;font-size:clamp(17px,1.65vw,24px)}.school-confirm h2{font-weight:bold!important;letter-spacing:0!important}.school-confirm blockquote{white-space:pre-wrap;color:#b7b9c2;margin:18px 0;padding-left:16px;border-left:1px solid #626976}  #skipIntro{position:fixed;top:16px;right:16px;z-index:9;font-size:14px;padding:8px 14px;opacity:.65}#skipIntro:hover{opacity:1}.emerging-question{line-height:1.9}.emerging-context{opacity:0;transition:opacity 1.1s ease}.emerging-question.revealed .emerging-context{opacity:1}.emerging-target{white-space:nowrap}.readingtext{white-space:pre-line;line-height:1.85} .readingtext span{white-space:inherit}.residence-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:30px auto;max-width:850px}.residence-options button{min-height:68px}.residence-options button:disabled{opacity:.3;cursor:not-allowed}@media(max-width:600px){.residence-options{grid-template-columns:1fr}}.academy-unlock{color:#e65b5b;line-height:1.9;margin:0 0 36px;font-size:clamp(18px,2vw,26px)}.academy-warning{color:#e65b5b}#story .actions button{max-width:100%;white-space:normal}.moon-back{display:block;margin:32px auto 0;font-size:15px;background:transparent;border-color:#333;color:#999} #story:has(.moon-back){display:flex;flex-direction:column;align-items:center} #story:has(.moon-back)>.keyword{font-size:clamp(32px,6vw,76px);padding:0} #story:has(.moon-back)>.keyword:hover{box-shadow:none}#story:has(.moon-back)>.keywordhub{margin:0;gap:clamp(20px,6vw,85px)}#story:has(.moon-back)>.keywordhub>.keyword{font-size:clamp(27px,5vw,68px);padding:0}#story:has(.moon-back)>.keywordhub>.keyword:hover{box-shadow:none}
+.rank-list{border:1px solid #333;border-radius:14px;padding:8px 16px;text-align:left}.rank-row{display:flex;width:100%;gap:16px;align-items:center;text-align:left;background:transparent!important;border:0;border-bottom:1px solid #292929;border-radius:0;padding:17px 0;white-space:normal}.rank-row:last-child{border-bottom:0}.rank-label{border-left:5px solid;padding-left:12px;min-width:78px}.rank-label strong,.rank-label small{display:block}.rank-label small{font-size:14px;color:#aaa}.rank-info{flex:1;font-size:clamp(14px,2vw,19px)}.rank-track{height:5px;background:#252525;border-radius:5px;margin-top:8px;overflow:hidden}.rank-track div{height:100%;border-radius:5px}.totem-intro{text-align:left;max-width:720px;margin:20px auto;color:#bbb;font-size:clamp(16px,2vw,20px)}.totem-form textarea{display:block;width:100%;box-sizing:border-box;max-width:700px;margin:16px auto;background:#141414;color:white;border:1px solid #555;border-radius:8px;padding:12px;font:inherit;font-size:17px;resize:vertical}.final-layout{display:grid;grid-template-columns:minmax(0,1fr) 95px;gap:18px;max-width:850px;margin:auto;text-align:left}.final-table{border-top:1px solid #555}.final-field{padding:12px 4px;border-bottom:1px solid #333;font-size:clamp(15px,2vw,21px);overflow-wrap:anywhere}.final-field span{font-size:14px;color:#999;display:block}.final-timeline{border-left:1px solid #555;padding-left:12px;font-size:14px;color:#aaa;display:flex;flex-direction:column;gap:18px}.final-timeline button{padding:5px;font-size:14px}.more-fields{font-size:16px;text-align:left;margin:24px auto;max-width:850px;color:#aaa}.more-fields h2{font-size:18px;color:#eee}@media(max-width:600px){.rank-list{padding:4px 10px}.rank-row{gap:10px}.rank-label{min-width:60px}.final-layout{grid-template-columns:minmax(0,1fr) 74px;gap:10px}.final-timeline{font-size:12px;padding-left:8px}.final-timeline button{font-size:12px}}
+</style><button id="skipIntro">跳过序章</button><noscript><p style="color:white;text-align:center;padding:30px">此网页需要 JavaScript，请使用 Safari 或 Chrome 打开，而不是附件预览。</p></noscript><main id="main"><div id="archive"></div><div id="stage"></div><div id="names" class="hidden"></div><div id="hint"></div><button id="next">翻开书页</button><section id="question" class="hidden"><h1>请选择你的系别</h1><div id="choices"></div><div id="detail" class="hidden"></div><p id="result" aria-live="polite"></p><button id="restart">重新阅读</button></section><section id="story" class="hidden"></section></main><script>window.addEventListener("error",function(e){var n=document.getElementById("runtime-error");if(!n){n=document.createElement("p");n.id="runtime-error";n.style.cssText="position:fixed;bottom:0;left:0;right:0;background:#312020;color:white;padding:12px;z-index:99999;font-size:14px";document.body.append(n)}n.textContent="网页运行异常，请尝试在 Safari 或 Chrome 中重新打开。";});</script><script>
+const chunks=[`　束依波是坐在教室后方的灵师中的一个。全身紧绷，左手轻轻挠着右手手背，她眼中满是对前方的那一位奇怪的灵师的警惕，下意识不愿意靠近。
+
+她的桌子上立着一本《你应该熟读的灵师知识（上）》，很早就被她注意到了。她的眼睛不断在书的封面和前方给她奇怪感觉的人的背影上来回扫动，眼看手腕离书越伸越近，她依旧不断抬头分神在前方的背影上。
+
+　　前方的背影一动不动，也不曾转头。她轻轻吸了一口气，打开了这本书，瞳孔越来越细。`,`　“在这片大陆上，天地化灵，大家或多或少都有着灵力。但是懵懂无知的人们不曾有意去探索。直到有一天，坠兔收光时，月辉清撒，竹叶飞霜，有一位求道者画出了月尾的弧线。人们闻声赶到化感处，掘地三尺。待到远鸡戒晓，有凡人直视金乌轩翔而眼清明，于是天地间第一缕虹光自旸谷搏桑而来，落在她的指尖。时至卯月，春雷乍起，天公收鞭时，山川皆堙没在他眼中，吹起尘土的清风掠夺了圣河边梧桐的形色…”
+
+　　“这是最初的自然系灵师。”`,`“白驹过隙，到处都是能够化用天地灵力的凡人，深渊开始龟裂，湖泊开始泛滥，汇成了无尽海。乾坤无光，日月难寻，天地有灵，却逐渐不再对后人开放。”
+
+　　“也许是资源的枯竭，也许是天道的旨意。”
+
+　　“于是无法成为自然系的灵师们选择与灵兽灵植签订契约，寻求庇护。召唤系的奇诡时代开始了。`,`“但是一个凡人能够召唤的灵兽或者灵植受到了熹微灵力的影响，数量是有限的，力量也自然有所限制。”
+
+　　“时间自第一批灵师的时代已经过去了几千年，有一批新的灵师登上了舞台，人们惊讶地发现他们的灵力既不属于自然，也没有灵兽灵植相伴左右。他们能够散播神的心音，被他们拂过头顶的浪子回了头，强盗金盆洗了手。”
+
+　　“他们的能力是他们信仰的神给的。第一批最为虔诚的信徒的血脉中传承着“神”赋予的灵力。第二批信徒是转而信奉神的其他凡人。自此，这样的特殊能力经由血脉和信仰慢慢扩散，分灵系的灵师“灵力”有别于传统灵力，能够端正人的心灵，并且逐渐占据灵师主流。`,`　　“接下来是多灾多难的时期，原本是百年不遇的天灾频频发生，人数最多的分灵系灵师们首当其冲，为守护这篇天地陨落的分灵系灵师难以计数。
+
+　　“为了在患难中保存最后的血脉，有一部分分灵系的灵师抛弃了自己的攻击能力，以此获取极为难得的治愈能力，更有甚者能够起死人肉白骨，自称为牧师。但是他们在迁徙过程中发现再强的治愈能力也是有极限的，于是部分牧师听从神谕，献祭了自己几乎全部的治疗灵力，从而换取极其危险的攻击力，以祭祀之身在前线，咒杀了许多在乱世中妖言惑众的灵师。”
+
+　“至此，祭祀变成了令人闻风丧胆的影子，拱护着牧师，形成了最坚固的防线，他们也被称为神谕系灵师，在最后挽救下了分灵系仅剩的血脉。但毕竟空前鏖战，分灵系诸多血脉断层，元气大伤，神不再分出神力给予新的信徒，而是远远守护着这个世界。”
+
+　　“分灵系人数急剧减少。到了今天…”`,`“自然系的人数位列第二，仅次于召唤系。分灵系虽排在第三，和自然系人数犹如萤火比皓月。而人数最少的，是神谕系。”`];
+const keys=['','自然系','召唤系','分灵系','神谕系',''];const data=[['自然系','化用天地自然灵力的体系。','可从风、月辉、虹光等自然意象构思能力。不必预先限定为四元素。','人口规模第二。'],['召唤系','与灵兽或灵植签订契约的体系。','构思契约对象，以及它与角色的关系。召唤数量和力量受灵师自身灵力限制。','人口规模第一。'],['分灵系','无法归入其他三个系别的特殊灵力体系。','不同分灵系灵师的能力可以性质迥异。书中端正心灵的能力是历史上的表现，并非所有分灵系的共同能力。可提出自己的特殊能力，由作者确认。','人口规模第三，远少于自然系。'],['神谕系','以治愈或咒杀为主要方向的体系。','牧师侧重治愈，祭祀以牺牲几乎全部治疗灵力换取危险的攻击力。可选择其中一个方向。','四系中人数最少。']];
+const $=id=>document.getElementById(id), stage=$('stage'),archive=$('archive'),next=$('next');let i=0,busy=false,spotted=false;const wait=ms=>new Promise(r=>setTimeout(r,matchMedia('(prefers-reduced-motion: reduce)').matches?10:ms));function render(el,n,lit=false){el.replaceChildren();let t=chunks[n],k=keys[n],p=k?t.lastIndexOf(k):-1;if(p<0){el.textContent=t;return}el.append(document.createTextNode(t.slice(0,p)));let s=document.createElement('span');s.className='word'+(lit?' lit':'');s.textContent=k;el.append(s,document.createTextNode(t.slice(p+k.length)))}function show(){render(stage,i);stage.classList.remove('small');stage.style.animation='none';void stage.offsetWidth;stage.style.animation='arrive 1s both';spotted=false;next.textContent=i===0?'翻开书页':keys[i]?'辨认': '合上书页';$('hint').textContent=i===0?'《你应该熟读的灵师知识（上）》':`${i} / 5`;next.disabled=false;stage.scrollIntoView({behavior:'smooth',block:'center'})}async function spot(){let w=stage.querySelector('.word');w.classList.add('lit');let r=w.getBoundingClientRect(),f=document.createElement('div');f.id='float';f.textContent=keys[i];f.style.left=r.left+r.width/2+'px';f.style.top=r.top+r.height/2+'px';document.body.append(f);await wait(80);f.style.left='50%';f.style.top='28%';await wait(1150);f.style.opacity='0';await wait(600);f.remove();spotted=true}async function advance(){if(busy)return;busy=true;next.disabled=true;if(keys[i]&&!spotted){await spot();next.textContent='继续阅读';next.disabled=false;busy=false;return}if(i===0){i++;show()}else{stage.classList.add('small');await wait(850);let e=document.createElement('div');e.className='entry';render(e,i,true);archive.append(e);if(i===chunks.length-1){await finish()}else{i++;show()}}busy=false}async function finish(){ $('skipIntro').classList.add('hidden');stage.classList.add('hidden');next.classList.add('hidden');$('hint').classList.add('hidden');document.body.style.background='#000';archive.style.opacity='0';archive.style.transition='opacity .65s';await wait(700);archive.style.opacity='1';archive.style.maxHeight='34vh';archive.style.overflow='auto';let names=$('names');names.classList.remove('hidden');for(const d of data){let s=document.createElement('span');s.className='lit';s.textContent=d[0];s.style.animation='arrive 1s both';names.append(s);await wait(230)}await wait(950);$('question').classList.remove('hidden');$('question').scrollIntoView({behavior:'smooth',block:'center'})}next.onclick=advance;for(const [j,d] of data.entries()){let b=document.createElement('button');b.textContent=d[0];let sm=document.createElement('small');sm.textContent=d[1];b.append(sm);b.onclick=()=>chooseSchool(j);$('choices').append(b)}$('restart').onclick=()=>{location.href=location.pathname+'?intro=1'};
+const initialProfile={school:'',powerType:'',powerTypeLocked:false,idea:'',surname:'',surnameLocked:false,birthplace:'',family:'',met:null,residence:'',faction:'',region:'',regionLocked:false,factionLocked:false,residenceLocked:false,alignmentLocked:false,alignment:'',route:'',academyChoice:'',allowedRegionPrefixes:[],excludedRegions:[],yuwenMurongSeen:false,rank:"",totemMode:"",totem:"",affiliationChoice:"",easternEligible:false};
+const profile={...initialProfile};
+const regionCodes={'圣因分院':'X912','南宫':'X700','魔教组织':'X613','东方':'X100','慕容':'X376','无尽海':'Z000','上官':'A481','轩辕皇室':'A100','明月界':'Z010','圣岸梧桐':'Z020','琅玹山':'Z021','金日原':'Z030','圣因主院':'AZ00'};
+const freeRegionPrefixes=['A','X'];
+function freeRegionAllowed(code){return !code.startsWith('AZ')&&freeRegionPrefixes.some(p=>code.startsWith(p))}
+function clearResidence(){if(['nature-明月界','nature-金日原'].includes(profile.route))return;if(isYuwen()){Object.assign(profile,{residence:'',region:'',residenceLocked:false,regionLocked:false,academyChoice:''});save();return}if((profile.route==='nature-mountain'&&profile.faction==='琅玹山后裔')||(profile.route==='nature-yuwen'&&profile.faction==='宇文'))return;Object.assign(profile,{residence:profile.family==='束家'?'无尽海':'',faction:profile.family==='束家'?'束家':'',region:profile.family==='束家'?'Z000':'',regionLocked:profile.family==='束家',residenceLocked:profile.family==='束家',factionLocked:profile.family==='束家',alignmentLocked:profile.family==='束家'||profile.alignment==='正方',route:'',academyChoice:'',allowedRegionPrefixes:[]});if(profile.family==='束家')profile.alignment='正方';else if(profile.alignment==='反方')profile.alignment='';save()}
+const explored=new Set();let phase='';let readingToken=0;
+const story=$('story');const save=()=>{try{localStorage.setItem('shengyin-profile',JSON.stringify(profile))}catch{}};
+const escapeHTML=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+function node(tag,text,cls){let e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;return e}
+function action(text,fn){let b=node('button',text);b.onclick=fn;return b}
+function screen(p){readingToken++;phase=p;for(const id of ['archive','stage','names','hint','next','question'])$(id).classList.add('hidden');story.classList.remove('hidden');story.replaceChildren();document.body.style.background='#000';story.style.animation='none';void story.offsetWidth;story.style.animation='arrive .65s both';window.scrollTo({top:0,behavior:'smooth'});return story}
+function buttons(a,b,yes,no){let r=node('div','','actions');r.append(action(a,yes),action(b,no));story.append(r)}
+const populations=['自然系的人数位列第二，仅次于召唤系。','自然系的人数位列第二，仅次于召唤系。','分灵系虽排在第三，和自然系人数犹如萤火比皓月。','而人数最少的，是神谕系。'];
+function chooseSchool(j){let d=data[j];screen('confirm');let detail=node('div','','school-confirm');let info=['自然系灵师的灵力可以表现为风、月辉、虹光、雷电等自然现象。','召唤数量和力量受灵师自身灵力限制。','不同分灵系灵师的能力可以性质迥异。书中端正心灵的能力是历史上的表现，并非所有分灵系的共同能力。','牧师侧重治愈，祭祀以牺牲几乎全部治疗灵力换取危险的攻击力。'];let q=node('blockquote');render(q,j+1,true);detail.append(node('h2',d[0]),node('p',d[1]+' '+d[3]),q,node('p',info[j]));story.append(detail);buttons('我属于这里','我不属于这里',()=>{if(profile.school!==d[0]){Object.assign(profile,initialProfile);explored.clear()}profile.school=d[0];save();if(j===1)meet();else if(j===0)transitionToNature(q);else pending('该系别的探索支线尚未开放。')},showSchools)}
+function showSchools(){readingToken++;story.classList.add('hidden');$('question').classList.remove('hidden');$('detail').classList.add('hidden');$('names').classList.remove('hidden');$('archive').classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'})}
+function meet(){screen('meet');story.append(node('h1','你选择了召唤系灵师'),node('p','该系别里有刚才的束依波，你会愿意和她见面吗？'));buttons('是','否',()=>{profile.met=true;save();intro()},()=>{profile.met=false;save();residenceQuestion()})}
+const seaStory=[`“无尽海？” 束海女看着不可置信的妹妹，厚颜无耻地加码，“冰苔本源？”
+
+束海桃：“唔。”
+
+不等束海桃回答，他手一转，水波迸溅，一只狐狸滑了出来，蹭了蹭束海桃的脚踝。
+
+狐狸皮毛都是水做的，却纤毫毕现，油光水滑，小魔鬼低头，她看着它冰蓝色的瞳孔，“水珊狐的骨骼真的是水晶吗？”`,`“它的骨骼是珊瑚状的，至于是不是水晶…” 束海女面带无奈，“今天上课就教到了，还有你最喜欢的冰苔栖息地。”
+
+话音未落，束海桃冲进了哥哥怀里，一个美少女的熊抱之后，蹦蹦跳跳地走了。水珊狐朝束海桃晃了晃蓬松的大尾巴，冰蓝色的瞳孔微亮，往学堂追去了。
+
+束海桃的声音远远传来：“束清哥在黑珊瑚那边等你哦！”
+
+束海女扯了扯嘴：“知道了。”
+
+束海女等到看不见妹妹的时候，稳稳踩在贝壳砖上向下走。在碰到伸出来的一截树枝前，他头一缩，绷直的脊背不禁松懈一下，他龇牙揉了揉腰：“该让父亲把零食藏起来了。”
+
+这妹妹着实有点重。`,`然后束海女就被冲过来的东西怼了一脸。
+
+他站着不动，无奈地看着撞散的水又聚在一起，合成了一条没有骨骼的透明水鱼，闪了闪就一甩尾巴溜走了。银白鱼群搬运着日光，在粉蓝色长螺里窜进窜出，一不留神就有一条撞散在舒活筋骨的珊瑚条上，蓬地炸成一朵亮银浪花。
+
+黑珊瑚厌光喜暗，束家在黑珊瑚落户后因此将附近的居落也熄了灯，照明全靠这些无骨水鱼。
+
+这些鱼明明是用灵力按照黑珊瑚原本栖息地上常见的深海鱼做出来的照明拟态，却比真的鱼还肆无忌惮，整天到处乱窜。
+
+如今唯一稳定不变的光源是他右手边不远处倒悬的浅紫色水母，是浅滩灵兽之一，在休眠时会发出惑人的莹粉色薄光，以此来吸引食物。
+
+束海女看着周围越来越密集的烟花，来到了离黑珊瑚最近的一个住宅。
+
+在碰到门帘之前，他的手顿了一下，自己手腕上的咬痕还清晰可辨。他抓抓脑袋，坐在了门口。`];
+const familyText=`束依波这个名字很独特，他依稀记得在他有一天在圣因书阁闲逛看到的书中，有一束姓家族，直系血脉全都是召唤系的灵师，能够契约无尽海里的灵兽。
+
+上一届选灵赛，束海女足足召唤了四只灵兽，摘得桂冠。他曾以其契约的海赑屃生生抗下了比他高一阶多的圣因灵师的全力一击，在决赛中获得全胜。
+
+不过束家人为了提高和无尽海灵兽灵植的亲和力，都在水域修炼，听说有些幸运儿从小就能饲养一只无尽海灵兽幼崽。他们一般不会千里迢迢来到大陆中央的圣因学院修习。`;
+const easter=`束海女，生于圣因500年夏，重生者，原名束海雄，潜水教练。
+一朝穿越，水性极佳的猛男束海雄成为了这群灵师里最有天赋的金苗苗。
+束家以契约无尽海灵兽为生存根本，以海之神女为精神信仰。
+
+于是乎，他顶着束海女的姓名，麻木地开始熟悉新生活。
+
+并且准备顶着这个祝福buff麻木活到入土。
+
+直到他听说灵师能活到几百岁。
+
+于是他离家出走，三面都是束家哨塔。
+
+他冲进了海里。
+
+---他痛哭流涕地拖着他第一个契约的可爱海贝壳，找到了一个漂流盆。
+
+漂流盆里的男孩看着一个唇红齿白的水鬼拖着一个满是青藓的贝壳，贝壳一张一合，长着锯齿状尖牙的斧足。
+
+水鬼咧开了嘴：“小妹妹乖，小爷给你买糖吃。”
+
+男孩：“……”`;
+function mark(el,txt,words){if(!words.length){el.append(document.createTextNode(txt));return}let re=new RegExp('('+words.join('|')+')','g');for(const bit of txt.split(re)){let s=node('span',bit,words.includes(bit)?'word':'');el.append(s)}}
+async function glow(el){let words=[...el.querySelectorAll('.word')];for(const w of words)w.classList.add('lit');let unique=[...new Set(words.map(w=>w.textContent))];for(const k of unique){let w=words.find(w=>w.textContent===k),r=w.getBoundingClientRect(),f=node('div',k==='束姓家族'?'束家':k);f.id='float';f.style.left=r.left+r.width/2+'px';f.style.top=r.top+r.height/2+'px';document.body.append(f);await wait(50);f.style.left='50%';f.style.top='25%';await wait(850);f.style.opacity='0';await wait(350);f.remove()}}
+function reader(texts,keywords,done){
+ screen('reading');const token=readingToken;let current=node('div','','readingtext'),b=action('辨认',()=>{}),idx=0,lit=false,lock=false;story.append(current,b);
+ function renderCurrent(){current.replaceChildren();mark(current,texts[idx],keywords);current.style.animation='none';current.style.opacity='';b.style.opacity='';void current.offsetWidth;current.style.animation='arrive .8s both';lit=false;b.textContent=current.querySelector('.word')?'辨认':'继续阅读';window.scrollTo({top:0,behavior:'instant'})}
+ b.onclick=async()=>{if(lock||token!==readingToken)return;lock=true;b.disabled=true;if(!lit&&current.querySelector('.word')){await glow(current);if(token!==readingToken)return;lit=true;b.textContent='继续阅读'}else{current.style.animation='none';current.style.transition='opacity .45s ease';current.style.opacity='0';b.style.transition='opacity .45s ease';b.style.opacity='0';await wait(450);if(token!==readingToken)return;idx++;if(idx===texts.length){done();return}renderCurrent();b.style.animation='none';void b.offsetWidth;b.style.animation='arrive .65s both'}lock=false;b.disabled=false};renderCurrent()
+}
+
+const introText=familyText.split('\n\n')[0];
+function intro(){screen('introBranch');let t=node('div','','readingtext');mark(t,introText,['无尽海','束姓家族']);story.append(t);let b=action('辨认',async()=>{b.disabled=true;await glow(t);b.remove();story.append(action('继续阅读',hub))});story.append(b)}
+function hub(){screen('hub');let both=['无尽海','束家'].every(k=>explored.has(k));story.append(node('p',introText,'quote'));let r=node('div','','keywordhub');for(const k of (both?['无尽海','束家','束海女']:['无尽海','束家'])){let b=action(k,()=>k==='无尽海'?sea():k==='束家'?family():endStory());b.className='keyword lit';if(explored.has(k)){b.disabled=true;b.classList.add('spent');b.setAttribute('aria-label',k+'，已探索')}r.append(b)}story.append(r);if(explored.has('束海女'))story.append(action('继续',afterSummoning));else story.append(node('p','选择仍在发光的词。','subtle'))}
+function family(){decision(familyText.split('\n\n').slice(1).join('\n\n'),'束家','想加入','吗？（姓氏将被锁定）',familyDone,'是','否',null,'（此处会导致生活地区、势力、阵营被锁定）')}
+function decision(textContent,key,beforeText,afterText,done,yesLabel="是",noLabel="否",back=null,yesNote="",noNote=""){screen('decision');let token=readingToken;let text=node('div','','readingtext');mark(text,textContent.replaceAll('\n\n','\n'),[key]);story.append(text);let recognize=action('辨认',async()=>{recognize.disabled=true;let targets=[...text.querySelectorAll('.word')];let source=targets[targets.length-1];targets.forEach(w=>w.classList.add('lit'));await wait(500);if(token!==readingToken)return;recognize.remove();let question=node('h2','','emerging-question');let before=node('span',beforeText,'emerging-context'),word=node('span',key,'lit emerging-target'),after=node('span',afterText,'emerging-context');question.append(before,word,after);word.style.visibility='hidden';story.append(question);question.scrollIntoView({behavior:'smooth',block:'center'});await wait(450);if(token!==readingToken)return;let r=source.getBoundingClientRect(),dest=word.getBoundingClientRect(),f=node('div',key);f.id='float';f.style.fontSize=getComputedStyle(word).fontSize;f.style.left=r.left+r.width/2+'px';f.style.top=r.top+r.height/2+'px';document.body.append(f);await wait(60);f.style.left=dest.left+dest.width/2+'px';f.style.top=dest.top+dest.height/2+'px';await wait(950);f.remove();if(token!==readingToken)return;word.style.visibility='visible';await wait(350);if(token!==readingToken)return;question.classList.add('revealed');await wait(1100);if(token!==readingToken)return;buttons(yesLabel,noLabel,()=>done(true),()=>done(false));if(key==='孟萧玉'&&(seaBorn()||isYuwen()||profile.alignment==='正方'))story.lastElementChild.children[1].remove();if(yesNote||noNote){let row=story.lastElementChild;let options=[...row.children];[yesNote,noNote].forEach((note,index)=>{if(!note||!options[index])return;let button=options[index];let group=node('div');group.style.cssText='display:flex;flex-direction:column;align-items:center;gap:10px';button.replaceWith(group);group.append(button,node('div',note,'subtle'));group.lastElementChild.style.fontSize='0.65em'});row.style.alignItems='flex-start'}story.lastElementChild.style.animation='arrive .8s both';story.lastElementChild.scrollIntoView({behavior:'smooth',block:'nearest'});if(back)story.append(action(key==='孟萧玉'?'我点错了':'返回',back))});story.append(recognize)}
+function familyDone(yes){profile.family=yes?'束家':'';profile.surname=yes?'束':'';profile.surnameLocked=yes;profile.alignment='';clearResidence();explored.add('束家');save();hub()}
+const oceanText=`少年抿了抿嘴唇，举目四望。
+
+前方一阵低鸣。
+
+他眼前一亮，又一次抬头看向远方，手指一抹身下的青色贝壳，将其听觉堵住。
+
+小可爱见状，乖乖停了下来，身边泛起阵阵畸形波纹。
+
+两个生物在海天一色间，窥见了这个神秘世界的一角。
+
+鲸尾翻翘，白珠于空中画出结冰轨迹。然后沉沉一砸，半月形的冰轮转瞬间破碎，绮丽的雪色，在悲鸣震荡间，划开天地，响彻空蒙。
+
+碧波荡漾，江海凝光。
+
+时空凝滞的瞬间，料峭海风里，遮天蔽日的黑色重新沉入水中，吞没了无尽海面上的天光。
+
+无尽海里有雪鲸，鲸尾遮天，悲鸣镇魂。`;
+function sea(){decision(oceanText,'无尽海','想出生在','吗？',seaDone)}
+function seaDone(yes){profile.birthplace=yes?'无尽海':'';save();explored.add('无尽海');hub()}
+function endStory(){screen('easter');story.append(node('div',familyText.split('\n\n').slice(1).join('\n'),'readingtext'));let lines=[profile.family==='束家'?'由于你选择束家，生活地区受限，你问我为什么束依波可以跋山涉水上学路，原因？':'你当然可以继续选择跋山涉水上学路了，毕竟束依波也是这里的学生，原因？','你真的想知道原因？','真的？','等你建完档案解锁，不骗你'];let i=0;function next(){let old=story.querySelector('.easter-prompt');if(old)old.remove();if(i<lines.length){let b=action(lines[i++],next);b.classList.add('easter-prompt');b.style.animation='arrive .6s both';story.append(b);b.scrollIntoView({behavior:'smooth',block:'nearest'})}else{explored.add('束海女');afterSummoning()}}next()}
+
+
+function afterSummoning(){residenceQuestion()}
+const residenceOptions={A:['我喜欢上学，所以我要在学校里当老师','南宫','慕容','东方','魔教组织','我是小皇帝','重生之绝命毒师','ABO文中的B型世家','这个不可以点'],B:['我是某某人','雇佣兵','冒险者工会'],C:['南宫','明月界','精神上在一起就可以的 (限制角色阵营）']};
+function isYuwen(){return profile.route==='nature-yuwen'&&profile.faction==='宇文'}
+function seaBorn(){return profile.birthplace==='无尽海'}
+function chooseSeaResidence(){Object.assign(profile,{residence:'无尽海',region:regionCodes['无尽海'],residenceLocked:true,regionLocked:true,alignment:'正方',alignmentLocked:true});save();if(profile.family==='束家')third();else{screen('sea-residence-pending');story.append(node('p','无尽海'),node('p','所属势力的后续选择尚待补充。','subtle'),action('返回',residenceQuestion))}}
+function residenceQuestion(){clearResidence();screen('residence');story.append(node('p','这个世界的大家都不太愿意动弹，依附世家而散落居住，当然你可以是例外。你想在哪里生活？','readingtext'));let r=node('div','','residence-options');if(['nature-明月界','nature-金日原'].includes(profile.route)){r.append(action(profile.faction,third));story.append(r);return}if(profile.route==='nature-mountain'&&profile.faction==='琅玹山后裔'){r.append(action('琅玹山',()=>{save();third()}));story.append(r);return}if(profile.family!=='束家')for(const [k,t] of [['A','我不想当例外'],['B','我想当例外'],['C','我要和主角在一起']])r.append(action(t,()=>residenceMenu(k)));if(profile.family==='束家')r.append(action('无尽海',chooseSeaResidence));story.append(r)}
+function residenceMenu(k){screen('residence-menu');let r=node('div','','residence-options');let options=residenceOptions[k].filter(t=>!seaBorn()||!['慕容','东方','魔教组织','我是小皇帝','重生之绝命毒师'].includes(t));if(k==='C')options=options.filter(t=>t!=='明月界');if(isYuwen())options=options.filter(t=>!['南宫','东方','我是小皇帝','重生之绝命毒师','明月界'].includes(t));if(profile.powerType==='雷系')options=options.filter(t=>t!=='重生之绝命毒师');if(k==='A'&&seaBorn()&&profile.family!=='束家'&&!isYuwen())options.unshift('无尽海');options.forEach(t=>{let label=t==='东方'&&profile.powerType==='雷系'?'东方嫡系':t;let b=action(label,()=>{if(t==='无尽海')chooseSeaResidence();else if(isYuwen()&&t==='慕容')yuwenMurongEaster();else if(k==='A'&&t===residenceOptions.A[0])teacher();else if(k==='C'&&t===residenceOptions.C[2]){if(profile.alignment==='反方'&&profile.alignmentLocked)return;profile.alignment='正方';profile.alignmentLocked=true;save();if(profile.faction)third();else residenceQuestion()}else if(profile.powerType==='雷系'&&['南宫','慕容'].includes(t))thunderFamily(k,t);else unfinishedResidence(k,label)});if(t==='这个不可以点'||(isYuwen()&&t==='慕容'&&profile.yuwenMurongSeen)){b.disabled=true;b.style.opacity='.35';}r.append(b)});story.append(r,action('返回',residenceQuestion))}
+function thunderFamily(k,t){profile.easternEligible=true;save();screen('thunder-family');story.append(node('p','你解锁了东方家嫡系的身份锁','academy-warning'),node('h2','你决定'));let r=node('div','','residence-options');r.append(action('这种嫡嫡道道的直接发配',()=>unfinishedResidence(k,t)),action('哦哦对的对的，嫡庶确实有差异',()=>unfinishedResidence(k,'东方嫡系')),action('返回',()=>residenceMenu(k)));story.append(r)}
+const yuwenMurongText=`慕容妍舞和谌雨的订婚
+
+圣因七百年春，慕容氏长女妍舞素有令名，谌氏家主洪慕其贤名，为长子雨求娶之。两家遂缔婚约，结秦晋之好。
+
+原来，早在四年前，谌洪便曾登门求亲，然时任慕容氏家主芹未尝意动。
+
+圣因六百九十九年冬，大雪。彼时谌氏已于东方家麾下崭露锋芒，洪冒雪携长子雨，第四次登慕容氏之门，为其求娶妍舞。
+
+芹解腰间家主令，以令抵雨之眉心，轻敲四下，终欣然而允。`;
+function yuwenMurongEaster(){screen('yuwen-murong-intro');story.append(action('此处没有需要做出的选择',()=>reader([yuwenMurongText],[],()=>{screen('yuwen-murong-ending');story.append(action('冥冥中的感觉告诉你慕容家再塞下一个宇文就会引爆全世界',()=>{profile.yuwenMurongSeen=true;save();residenceMenu('A')}))}))) }
+function unfinishedResidence(k,t){screen('residence-pending');story.append(node('h2',t),node('p','此路线的详细剧情尚未开放，可先确认选择。','subtle'));buttons('确认选择', '返回',()=>{let f=({'我是小皇帝':'轩辕皇室','重生之绝命毒师':'上官','东方嫡系':'东方'})[t]||t;if(!profile.factionLocked){profile.faction=f;profile.factionLocked=true;}profile.affiliationChoice=t;if(t==='东方嫡系')profile.easternEligible=true;if(k==='B'&&!isYuwen())profile.allowedRegionPrefixes=['A','X'];if(k==='C'){profile.alignment='正方';profile.alignmentLocked=true;}save();third()},()=>residenceMenu(k))}
+const teacherText=`他这一次被踢出来带班，得知这一次有十三个人的时候，雄心壮志。当他看到一个不知是谁帮忙搁在桌上的班级资料灵牌时，还心情愉快地扫描了。
+
+　　海量的资料倒灌进他的脑海中，他两眼一黑。
+
+　　再缓过来已经是很久之后了，他终于知道了为什么最近几日有那么多人来探望他。正在带班的前辈也在他修炼空当见缝插针给他递小纸条，送来了几段清心口诀。他当时非常感激他们在修炼上的协助，打开其他圣因老师送的礼物，一看全是些养生方子，满满当当说着四个字：益寿延年。
+
+　　孟萧玉苦笑着揉揉眉头，觉得自己得再准备些时候去收复灵兽了。
+
+　　看看这些都是什么祖宗。`;
+function teacher(){decision(teacherText,'孟萧玉','你愿意当','的同僚吗？',yes=>yes?academyFinish('branch'):academyQuestion(),'平平谈谈就是真','感觉看不到升职的空间',()=>residenceMenu('A'),'（此处地区以及势力会被锁定）','（此处地区、势力、以及阵营会被锁定）')}
+function academyQuestion(){if(seaBorn()||isYuwen()||profile.alignment==='正方'){teacher();return}screen('academy');let unlock=node('div','','academy-unlock');unlock.append(node('div','生活地区：圣因主院 已解锁'),node('div','势力：圣因主院 已解锁'));story.append(unlock,node('h2','要选择圣因学院主院吗？（此处阵营会被限制）','academy-warning'));let choices=node('div','','actions');let accept=action('我知道这个主院并不是教导主任/校长的发展路线，我愿意',()=>academyFinish('main'));accept.style.color='#e65b5b';choices.append(accept,action('否',residenceQuestion));story.append(choices);story.append(action('返回',teacher))}
+function academyFinish(choice){if(isYuwen()&&choice==='branch'){Object.assign(profile,{academyChoice:'branch',residence:'圣因分院',region:'X912',regionLocked:true,residenceLocked:true});save();third();return}if(choice==='main'&&(seaBorn()||isYuwen()||profile.alignment==='正方')){teacher();return}if(choice==='open'){residenceQuestion();return}Object.assign(profile,{route:'A1',academyChoice:choice,regionLocked:true,residenceLocked:true,factionLocked:true,alignmentLocked:choice==='main'||profile.alignment==='正方',faction:choice==='branch'?'圣因分院':'圣因主院',residence:choice==='branch'?'圣因分院':'圣因主院',region:regionCodes[choice==='branch'?'圣因分院':'圣因主院'],allowedRegionPrefixes:choice==='main'?['AZ']:[],alignment:choice==='main'?'反方':profile.alignment});save();third()}
+
+function third(){if(!profile.faction){residenceQuestion();return}rankScreen()}
+
+const natureTexts={
+ '明月界': [ `其一 · 北境灵师手记
+初得此印，寒暑不侵。
+
+又三年，容颜未改，旧友渐老。
+
+又十年，始觉昔日所见、所闻、所念，皆历历如昨。
+
+余曾以为长生之幸，在于不失其身。
+
+今方知人之得以长生者，原在善忘。`, `其二 · 无名碑文
+凰栖于北，千载未迁。
+
+有人问之，世间何物可称永恒。
+
+凰不答，垂首视雪。
+
+雪下有故人，衣冠如旧，眉目如生。` ],
+ '金日原': [ `其一 · 焚羽者自述
+初御其火，焚草木。
+
+再御其火，熔金石。
+
+至第三境，烈焰过身，衣发无损，而往事竟有缺失。
+
+吾大喜，以为天下执念皆可付之一炬。
+
+遂燃其所恨，燃其所惧，燃其所不能释怀。`, `其二 · 观凰记
+世传火凰死而复生，故天下求长生者多慕之。
+
+吾守其巢七十载，亲见凰焚其身，复出于烬。
+
+新生之凰不识旧巢，不念旧侣，亦不知昔日何事。` ]
+};
+const moonLast=`其三 · 冰冕持有者绝笔
+吾能留霜于盛夏，留花于深冬。
+
+能使江河止息，飞雪悬空。
+
+唯不能留一人于将别之际。
+
+后来方知，非此印有所不能。
+
+乃吾终不忍，使其余生只余一瞬。`;
+async function transitionToNature(source){
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ if(reduced||!Element.prototype.animate){natureIntro();return}
+ if(story.dataset.morphing==='1')return;story.dataset.morphing='1';
+ const oldRect=source.getBoundingClientRect(), oldStyle=getComputedStyle(source);
+ const initialFont=parseFloat(oldStyle.fontSize),initialColor=oldStyle.color,initialLine=oldStyle.lineHeight;
+ const overlay=source.cloneNode(true);overlay.removeAttribute('id');
+ Object.assign(overlay.style,{position:'fixed',zIndex:'20',pointerEvents:'none',margin:'0',boxSizing:'border-box',left:oldRect.left+'px',top:oldRect.top+'px',width:oldRect.width+'px',fontSize:initialFont+'px',lineHeight:initialLine,color:initialColor,whiteSpace:'pre-wrap',textAlign:'left',padding:oldStyle.padding,borderLeft:oldStyle.borderLeft,background:'transparent'});
+ document.body.append(overlay);source.style.visibility='hidden';
+ const fading=[...story.querySelectorAll('.school-confirm > :not(blockquote), .actions')];story.querySelectorAll('button').forEach(b=>b.disabled=true);
+ try{
+ await Promise.all(fading.map(e=>e.animate([{opacity:1},{opacity:0}],{duration:360,fill:'forwards',easing:'ease-out'}).finished));
+ natureIntro();story.style.animation='none';const text=story.querySelector('.readingtext'),button=story.querySelector('button');
+ text.style.visibility='hidden';button.style.visibility='hidden';window.scrollTo({top:0,behavior:'instant'});
+ const target=text.getBoundingClientRect(),ts=getComputedStyle(text), finalFont=parseFloat(ts.fontSize);
+ const centered=text.cloneNode(true);Object.assign(centered.style,{position:'fixed',zIndex:'21',pointerEvents:'none',margin:'0',left:oldRect.left+'px',top:oldRect.top+'px',width:oldRect.width+'px',fontSize:initialFont+'px',lineHeight:initialLine,color:ts.color,textAlign:'center',visibility:'visible',opacity:'0',padding:'0',whiteSpace:ts.whiteSpace});document.body.append(centered);
+ try{
+ const from={left:oldRect.left+'px',top:oldRect.top+'px',width:oldRect.width+'px',fontSize:initialFont+'px',lineHeight:initialLine};
+ const to={left:target.left+'px',top:target.top+'px',width:target.width+'px',fontSize:finalFont+'px',lineHeight:ts.lineHeight};
+ const opts={duration:1050,easing:'cubic-bezier(.22,.75,.25,1)',fill:'forwards'};
+ const a=overlay.animate([from,{...to,paddingLeft:'0px',borderLeftColor:'transparent'}],opts);
+ const b=centered.animate([from,to],opts);
+ overlay.animate([{opacity:1},{opacity:1,offset:.38},{opacity:0,offset:.85},{opacity:0}],{duration:1050,fill:'forwards'});
+ centered.animate([{opacity:0},{opacity:0,offset:.38},{opacity:1,offset:.85},{opacity:1}],{duration:1050,fill:'forwards'});
+ await Promise.all([a.finished,b.finished]);text.style.visibility='';
+ }finally{centered.remove();overlay.remove();text.style.visibility='';button.style.visibility='';button.animate([{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'translateY(0)'}],{duration:420,easing:'ease-out'});}
+ }catch(e){natureIntro();}finally{overlay.remove();delete story.dataset.morphing;}
+}
+function natureIntro(){screen('nature-intro');let text=node('div','','readingtext');mark(text,chunks[1],['月辉','虹光','春雷','清风']);story.append(text);let b=action('辨认',async()=>{b.disabled=true;await glow(text);b.remove();natureHub()});story.append(b)}
+function natureHub(){screen('nature-hub');let text=node('div','','quote');mark(text,chunks[1],['月辉','虹光','春雷','清风']);text.querySelectorAll('.word').forEach(w=>w.classList.add('lit'));story.append(text);let r=node('div','','keywordhub');for(let k of ['月辉','虹光','春雷','清风']){let b=action(k,()=>k==='春雷'?thunderHub():fuseNature(b,k));b.className='keyword lit';r.append(b)}story.append(r,node('p','你对什么产生了兴趣？','subtle'),action('我对这些都不感兴趣',residenceQuestion))}
+const thunderText=`无名卷·一：
+初闻雷，知天威。
+
+再闻雷，知天地有律。
+
+三闻雷，始觉其中有声，似歌，似叹，似唤吾名。
+
+自此不敢于雨夜入眠。
+
+恐天有所问，而吾竟知其意。`;
+function thunderHub(){reader([thunderText],['雷'],thunderDecision)}
+function thunderDecision(){screen('thunder-decision');story.append(node('h2','你喜欢雷系灵力吗'));let row=node('div','','actions'),group=node('div');group.style.cssText='display:flex;flex-direction:column;align-items:center;gap:10px';group.append(action('是的，我小时候梦想是成为皮卡丘',()=>{profile.powerType='雷系';profile.powerTypeLocked=true;save();residenceQuestion()}),node('div','（此处灵力类别会被锁定）','subtle'));row.append(group,action('再看看',natureHub));row.style.alignItems='flex-start';row.style.animation='arrive .8s both';story.append(row)}
+const yuwenTexts=[`其一 · 故园
+
+是夜，风自圣河而来，满庭梧桐叶落。
+
+妇人正为幼子缝衣，忽闻叩门声。
+
+来人衣上有血，不及入室，伏地告之，族中生变，归路已绝。
+
+妇人问其父母，来人不答。
+
+又问其兄弟，来人亦不答。
+
+及问第三人，来人已泣不能言。
+
+妇人遂不复问。
+
+手中针线尚未收尽，她低头咬断了丝线，将新衣披在孩子身上。`,`其二 · 辞木
+
+稚子尚不知何事。
+
+见母亲收拾行囊，便问此行几日可归。
+
+妇人答曰，不知。
+
+又问庭前梧桐无人照料，来年可还开花。
+
+妇人答曰，草木自有春秋，不待人归。`];
+const yuwenLast=`其三 · 夜渡
+
+母子二人循圣河而下，身后渐有火光。
+
+小儿欲回首，妇人覆其双目。
+
+霜路盐途，残月如钩。
+
+孩子伏于母亲肩头，问往后当去何处。
+
+妇人许久未答。
+
+她这一生所知的山川，皆有归处；所识之人，皆有姓名。
+
+唯独此刻，天地浩荡，竟无一处可往。
+
+怀中幼子渐渐睡去，手里仍攥着那片梧桐叶。
+
+她俯首看了片刻，继续向前走去。`;
+function yuwenEnding(){screen('yuwen-ending');let token=readingToken;let last=node('div','此后万里山河，她便只有这一枝了。','readingtext');last.style.animation='arrive 1.2s both';story.append(last);setTimeout(()=>{if(token!==readingToken)return;let b=action('冥冥之中有空白的表格在等着你',residenceQuestion);b.style.animation='arrive 1s both';story.append(b)},2400)}
+function yuwenDecision(){screen('yuwen-decision');let key=node('div','宇文','keyword lit');story.append(key,node('h2','倘若还有一枝梧桐，你愿意守着它吗？'));let row=node('div','','actions'),group=node('div');group.style.cssText='display:flex;flex-direction:column;align-items:center;gap:10px';group.append(action('我愿意等它再逢春',yuwenAccept),node('div','（此处势力会被锁定，生活地区会受到限制）','subtle'));row.append(group,action('我只是路过此地',residenceQuestion));row.style.alignItems='flex-start';story.append(row)}
+function yuwenAccept(){Object.assign(profile,{faction:'宇文',residence:'',region:'',regionLocked:false,residenceLocked:false,factionLocked:true,route:'nature-yuwen',allowedRegionPrefixes:['A','X'],excludedRegions:['A100','A481','AZ00'],yuwenMurongSeen:false});save();reader([yuwenLast],[],yuwenEnding)}
+
+function windHub(){screen('wind-hub');let r=node('div','','keywordhub');for(let k of ['圣岸梧桐','琅玹山']){let b=action(k,()=>{if(k==='琅玹山'){reader(mountainTexts,[],mountainDecision);return}reader(yuwenTexts,['宇文'],yuwenDecision)});b.className='keyword lit';r.append(b)}let back=action('返回',natureHub);back.className='moon-back';story.append(r,back)}
+const mountainTexts=[`其一 · 地脉师残卷
+初登琅山，见山川有脉。
+
+再登琅山，见地脉如丝，交错不绝。
+
+三登琅山，遂能辨其经纬，知一山一水皆有所系。
+
+吾试移其中一缕，山下古井忽涌清泉。
+
+又移一缕，千里之外，江河易道。
+
+欣然穷其术数，欲知天地共有几重经纬。
+
+及至深处，忽见一丝，与吾心脉相连。
+
+自此不敢再执其绫，恐牵动吾者，亦在山外。`,`其二 · 山中织者口述
+山中有妇，不知其年岁。
+
+常坐危崖之上，以长绫为织。
+
+吾观其纹，初以为云水花鸟。
+
+后辨得故乡山川，又辨得幼时居所。
+
+其手轻移一寸，绫上屋舍倾颓。
+
+吾归乡验之，果已成墟。
+
+遂疾返山中，欲毁其织物。
+
+妇人见吾，不惊，亦不止。
+
+但指绫上一小人，正举火欲焚其绫。
+
+吾始知来此焚绫一事，亦已在绫上。`];
+const mountainDescendant=`卷末 · 佚名校注
+这些残卷来自于一位后世的古籍整理者。此人自称琅玹山后裔，没有亲眼见过任何一枚灵印，只是穷尽一生搜集历代持有者留下的文字。
+
+他起初不信这些记载，甚至认为其中多有妄言。直到整理完最后一篇残卷，才在全书末尾添上这样一段话：
+余少时读灵印诸篇，慕其术，羡其能，恨不能生于古世，亲执其一。
+
+及壮，访遍山川，搜求遗文，始知昔日执印者，多不得善终。
+
+及老，再读旧卷，方觉诸人临终所言，竟无一字论其术之高下。
+
+执冰者欲忘，执火者欲记。
+
+执金者求自由，执绫者求无定之命。
+
+闻雷者愿天不语，开瞳者愿世有所隐。
+
+彼等所得，皆世人穷其一生所求；彼等所求，却皆世人自生而有。
+
+余掩卷久坐，忽觉窗外春雨甚好。
+
+雨声平常，听不出天意。
+
+幸甚。`;
+const mountainTourist=`其三 · 织天篇佚文
+世人以山川为地，以日月为天。
+
+琅山之人不然。
+
+彼以山川为经，以日月为纬，以万物生灭为纹。
+
+所谓天崩地裂，不过旧绫有缺。
+
+所谓沧海桑田，不过经纬易处。
+
+唯有一处，历代织者皆不敢补。
+
+问其故，答曰：
+
+天地亦须留一隙，容众生自择其纹。`;
+function mountainDecision(){screen('mountain-decision');story.append(node('h2','你喜欢这个地方吗'));let row=node('div','','actions'),group=node('div');group.style.cssText='display:flex;flex-direction:column;align-items:center;gap:10px';group.append(action('是的，我想几辈子住在这里',()=>mountainAccept(true)),node('div','（此处生活地区、阵营、以及势力会被锁定）','subtle'));row.append(group,action('不，我只想来这旅游',()=>mountainAccept(false)));row.style.alignItems='flex-start';story.append(row)}
+function mountainAccept(yes){if(yes){Object.assign(profile,{faction:'琅玹山后裔',residence:'琅玹山',region:'Z021',regionLocked:true,residenceLocked:true,factionLocked:true,alignment:'正方',alignmentLocked:true,route:'nature-mountain'});save()}reader([yes?mountainDescendant:mountainTourist],yes?['琅玹山后裔']:[],()=>{screen('mountain-ending');story.append(action('冥冥之中有空白的表格在等着你',residenceQuestion))})}
+
+// Shared scatter-and-reassemble transition for geographic keywords.
+async function fuseNature(selected,key){
+ if(selected.disabled)return;
+ const targets=key==='月辉'?['明月界']:key==='虹光'?['金日原']:['圣岸梧桐','琅玹山'];
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches){naturePlace(targets);return;}
+ const w=innerWidth,h=innerHeight,dpr=Math.min(devicePixelRatio||1,2);
+ const canvas=document.createElement('canvas');canvas.style.cssText='position:fixed;inset:0;width:100%;height:100%;z-index:20;pointer-events:none;background:#000';canvas.width=w*dpr;canvas.height=h*dpr;
+ const ctx=canvas.getContext('2d');ctx.scale(dpr,dpr);
+ const mask=document.createElement('canvas');mask.width=w;mask.height=h;const m=mask.getContext('2d');
+ const particles=[];const rand=(a,b)=>a+Math.random()*(b-a);
+ function sampleText(text,x,y,font,color,step){m.clearRect(0,0,w,h);m.font=font;m.textAlign='center';m.textBaseline='middle';m.fillStyle='#fff';m.fillText(text,x,y);const data=m.getImageData(0,0,w,h).data;let pts=[];for(let yy=Math.max(0,Math.floor(y-100));yy<Math.min(h,y+100);yy+=step)for(let xx=0;xx<w;xx+=step)if(data[(yy*w+xx)*4+3]>100)pts.push({x:xx,y:yy,color});return pts;}
+ // Capture glyph fragments from the actual visible text, including the chosen word.
+ const walker=document.createTreeWalker(story,NodeFilter.SHOW_TEXT);let n;
+ while(n=walker.nextNode()){const st=getComputedStyle(n.parentElement);for(let i=0;i<n.length;i++){const ch=n.textContent[i];if(!ch.trim())continue;const r=document.createRange();r.setStart(n,i);r.setEnd(n,i+1);const q=r.getBoundingClientRect();if(q.bottom<0||q.top>h||!q.width)continue;const x=q.left+q.width/2,y=q.top+q.height/2;particles.push({x,y,ch,font:st.fontWeight+' '+st.fontSize+' '+st.fontFamily,color:st.color,dx:rand(-120,120),dy:rand(-100,100),spin:rand(-2,2)});}}
+ document.body.append(canvas);story.style.visibility='hidden';
+ try{
+  naturePlace(targets);story.style.visibility='hidden';story.style.animation='none';
+  const buttons=[...story.querySelectorAll('.keyword')];let points=[];
+  for(const button of buttons){const r=button.getBoundingClientRect(),st=getComputedStyle(button);points.push(...sampleText(button.textContent,r.left+r.width/2,r.top+r.height/2,st.fontWeight+' '+st.fontSize+' '+st.fontFamily,'#fff',2));}
+  if(!points.length) return;
+  const seeds=particles.length?particles:[{x:w/2,y:h/2,dx:0,dy:0}];
+  const dust=points.map((p,i)=>{const a=seeds[Math.floor(Math.random()*seeds.length)];return {x:a.x+rand(-8,8),y:a.y+rand(-8,8),dx:rand(-125,125),dy:rand(-105,105),tx:p.x,ty:p.y,r:rand(.65,1.45),delay:rand(0,.22),curve:rand(-85,85)};});
+  const start=performance.now(),duration=2050;
+  await new Promise(resolve=>{function frame(now){const t=Math.min(1,(now-start)/duration);ctx.fillStyle='#000';ctx.fillRect(0,0,w,h);
+   const scatter=Math.min(1,t/.33),fade=1-Math.min(1,t/.38);
+   for(const p of particles){if(fade<=0)break;ctx.save();ctx.globalAlpha=fade;ctx.translate(p.x+p.dx*scatter,p.y+p.dy*scatter);ctx.rotate(p.spin*scatter);ctx.font=p.font;ctx.fillStyle=p.color;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(p.ch,0,0);ctx.restore();}
+   ctx.fillStyle='#fff';for(const p of dust){const u=Math.max(0,Math.min(1,(t-.30-p.delay)/(.67-p.delay)));const e=u*u*(3-2*u);const a=Math.min(1,t/.22);const sx=p.x+p.dx*scatter,sy=p.y+p.dy*scatter;const x=sx+(p.tx-sx)*e+Math.sin(u*Math.PI)*p.curve;const y=sy+(p.ty-sy)*e-Math.sin(u*Math.PI)*35;ctx.globalAlpha=a*(.45+.55*e);ctx.fillRect(x,y,p.r,p.r);}ctx.globalAlpha=1;
+   if(t<1)requestAnimationFrame(frame);else resolve();}requestAnimationFrame(frame);});
+ }finally{story.style.visibility='';canvas.style.transition='opacity .35s';canvas.style.opacity='0';await wait(350);canvas.remove();}
+}
+function naturePlace(places){
+ if(!Array.isArray(places))places=[places];
+ if(places.length===2){windHub();return;}
+ const place=places[0];screen(place==='明月界'?'moon-key':'sun-key');let b=action(place,()=>natureRead(place));b.className='keyword lit';let back=action('返回',natureHub);back.className='moon-back';story.append(b,back);
+}
+function natureRead(place){story.style.visibility='';reader(natureTexts[place],[],()=>natureDecision(place))}
+function natureDecision(place){screen('nature-decision');story.append(node('h2','你喜欢这个地方吗？'));let row=node('div','','actions'), group=node('div');group.style.cssText='display:flex;flex-direction:column;align-items:center;gap:10px';let b=action(place==='明月界'?'是的，我和主角一样喜欢它':'是的，我和主角一样喜欢这个地方',()=>natureAccept(place));group.append(b,node('div','（此处阵营、势力、生活地区会被锁定）','subtle'));row.append(group,action('再看看',natureHub));story.append(row)}
+function natureAccept(place){Object.assign(profile,{faction:place==='明月界'?'南宫':'慕容',residence:place==='明月界'?'南宫':'慕容',region:regionCodes[place==='明月界'?'南宫':'慕容'],regionLocked:true,residenceLocked:true,factionLocked:true,alignment:'正方',alignmentLocked:true,route:'nature-'+place});save();if(place==='明月界'){screen('moon-no-choice');story.append(action('此处没有需要做出的选择',()=>reader([moonLast],[],natureEnding)))}else natureEnding()}
+function natureEnding(){screen('nature-ending');story.append(action('冥冥之中有空白的表格在等着你',residenceQuestion))}
+
+function pending(t){screen('pending');story.append(node('p',t),action('返回系别选择',showSchools))}
+
+function skipIntro(){if(busy)return;archive.replaceChildren();for(let n=1;n<chunks.length;n++){let e=document.createElement('div');e.className='entry';render(e,n,true);archive.append(e)}archive.style.maxHeight='34vh';archive.style.overflow='auto';$('names').replaceChildren(...data.map(d=>node('span',d[0],'lit')));for(const id of ['stage','next','hint','skipIntro'])$(id).classList.add('hidden');document.body.style.background='#000';showSchools()}
+const rankData=[['赤','开端','能够捕捉灵力痕迹','#bb5e5e'],['橙','化感','开始尝试被动与灵沟通','#cf9457'],['黄','灵腾','主动与灵共鸣，觉醒灵腾，将灵力化为己用','#c7b65e'],['绿','覃思','开始深入研究灵力的运用','#75a378'],['青','醒心','具体能力待补充','#69a9a8'],['蓝','','仅存在于记载中','#7186ce'],['紫','','仅存在于记载中','#a181ce']];
+function rankScreen(){screen('rank');story.append(node('h2','你的灵力处于什么水平？'));let list=node('div','','rank-list');rankData.forEach(([c,n,d,col],i)=>{let b=action('',()=>{profile.rank=c+'阶';save();i>=2?totemScreen():finalProfile()});b.className='rank-row';let left=node('div','','rank-label');left.style.borderColor=col;left.append(node('strong',c+'阶'),node('small',n));let right=node('div','','rank-info');right.append(node('span',d));let track=node('div','','rank-track'),bar=node('div');bar.style.background=col;bar.style.width=((i+1)/7*100)+'%';track.append(bar);right.append(track);b.append(left,right);list.append(b)});story.append(list,action('返回势力选择',()=>{residenceQuestion()}))}
+function totemScreen(){screen('totem');story.append(node('h2','你得设计你自己的图腾了'));let intro=node('div','','totem-intro');intro.append(node('p','灵腾是灵师修炼至黄阶时觉醒的灵力图腾，是灵师化灵的桥梁，也是灵师灵力的象征。'),node('p','每一个灵师的灵腾都是世间唯一的。它既具有所属系别的特色，也与灵师自身的灵力亲和及修炼经历有关。'),node('p','譬如，一位天生与溪流亲近的自然系灵师，其灵腾上便可能带有溪流的变形。'));story.append(intro,node('h2','灵腾设置'));let form=node('div','','totem-form');function mode(m){profile.totemMode=m;save();form.replaceChildren(node('p',m==='simple'?'请告诉我几个你希望一定出现在灵腾中的物体或元素，其余的交给我。':'请描述你心目中的灵腾。'));let input=node('textarea');input.rows=m==='simple'?3:6;input.placeholder='自由填写……';input.value=profile.totem;input.oninput=()=>{profile.totem=input.value;save();confirm.disabled=!input.value.trim()};let confirm=action('确认',finalProfile);confirm.disabled=!input.value.trim();form.append(input,confirm)}let r=node('div','','actions');r.append(action('我是选择恐惧症',()=>mode('simple')),action('我想写详细一点',()=>mode('detail')));story.append(r,form,action('返回修为选择',rankScreen));if(profile.totemMode)mode(profile.totemMode)}
+function finalProfile(){screen('profile');story.append(node('h1','人物档案'));let layout=node('div','','final-layout'),table=node('div','','final-table'),timeline=node('div','','final-timeline');let rankIndex=rankData.findIndex(r=>r[0]+'阶'===profile.rank);let rows=[['姓名',profile.surnameLocked?profile.surname+'（姓氏锁定，名字待填写）':'待填写'],['灵力系别',profile.school+'（已确定）'],['灵力类别',profile.powerType?(profile.powerType+'（已锁定）'):'待填写'],['出生地',profile.birthplace||'待填写'],['生活地区',(profile.residence||'待填写')+(profile.residenceLocked?'（已锁定）':'')],['势力',profile.faction+(profile.factionLocked?'（已锁定）':'')],['阵营',profile.alignment?(profile.alignment+(profile.alignmentLocked?'（已锁定）':'')):'待确定'],['灵力水平',profile.rank],['灵腾',rankIndex<2?'尚未觉醒':(profile.totem||'待填写')+(profile.totemMode==='simple'?'（作者设计）':'')]];if(profile.affiliationChoice&&profile.affiliationChoice!==profile.faction)rows.push(['其他选择',profile.affiliationChoice]);if(profile.allowedRegionPrefixes.length)rows.push(['生活地区可选范围',profile.allowedRegionPrefixes.join('、')+' 类'+(profile.excludedRegions.length?'，排除 '+profile.excludedRegions.join('、'):profile.allowedRegionPrefixes.includes('A')?'，不含 AZ 类':'')]);for(let [k,v] of rows){let r=node('div','','final-field');r.append(node('span',k),node('div',v));table.append(r)}for(let [label,fn] of [['背景',null],[profile.school,null],['地点',null],['势力',null],['修为',rankScreen],['灵腾',rankIndex>=2?totemScreen:null],['结局',null]]){let e=fn?action(label,fn):node('div',label);timeline.append(e)}layout.append(table,timeline);story.append(layout,node('p','请将此页截图发给作者。尚未填写的属性，请与作者继续商议。','subtle'));let more=node('div','','more-fields');more.append(node('h2','可以继续填写'),node('p','姓名（遵守姓氏限制）、性别、年龄、外貌、性格、职业、成长经历、人际关系、人物目标与结局。'));story.append(more,action('复制人物档案',async()=>{try{await navigator.clipboard.writeText(rows.map(r=>r.join('：')).join('\n'));alert('已复制')}catch{alert('请截图保存人物档案')}}));save()}
+$('skipIntro').onclick=skipIntro;if(new URLSearchParams(location.search).get('preview')==='1'){skipIntro()}else{show()}
+</script></html>
