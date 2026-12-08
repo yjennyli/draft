@@ -150,6 +150,24 @@ body:has(#world-toggle) main{padding-top:max(68px,6vh)}
 .world-palette{display:grid!important;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:8px}.world-palette button{min-width:0;min-height:48px;font-size:15px;padding:9px;white-space:normal}.world-palette .ts-selected{outline:1px solid #a0a3ac;outline-offset:2px}body:not(.ts-on) .world-palette .world-unavailable{display:none!important}body.ts-on button.world-readonly{cursor:pointer!important;color:#666!important;background:#0b0b0d!important;border-color:#29292d!important;box-shadow:none!important;opacity:.68!important}body.ts-on button.world-readonly:hover{border-color:#777!important;color:#aaa!important;opacity:1!important}body:not(.ts-on) button.world-readonly.ts-reveal{display:none!important}.world-native-hidden{display:none!important}
 @media(max-width:600px){#world-toggle{top:12px;right:204px;font-size:13px;padding:7px 8px}#world-overlay{padding:66px 5vw 30px}#world-overlay .world-list{gap:8px}body:has(#world-toggle) main{padding-top:60px}}
 @media(max-width:330px){#world-toggle{right:184px;font-size:12px;padding:6px}#ts-toggle{right:96px}#skipIntro{font-size:12px}}
+
+#world-overlay .world-list button:disabled{background:#0a0a0c!important;border-color:#29292d!important;color:#555!important;opacity:1!important;cursor:default!important;box-shadow:none!important}
+
+/* Book and volume typography; no additional gaps inside a poem. */
+#world-overlay h1{font-weight:700;margin-bottom:44px}
+#world-overlay .world-prose.world-volume{margin:46px 0 24px}
+#world-overlay .world-prose.world-volume:first-of-type,#world-overlay .world-prose.world-title-dedup{margin-top:0}
+#world-overlay .world-volume-heading{font-weight:700;font-size:clamp(21px,3vw,29px);line-height:1.6;letter-spacing:.06em;margin:0 0 28px;text-align:center;white-space:normal;color:inherit}
+#world-overlay .world-volume-body{white-space:pre-wrap}
+#world-overlay .world-secret .world-volume-heading{color:inherit}
+#world-overlay .world-list button:not(:disabled){font-weight:500}
+#world-overlay .world-list button:disabled{font-weight:400}
+.readingtext .story-volume-heading{display:block;font-size:1.13em;font-weight:700;line-height:1.55;margin:0 0 30px;white-space:normal}
+.poison-heading{font-weight:700;margin-bottom:16px}
+.poison-reading{gap:60px}
+.split-wrap:has(.split-verse) .split-title{font-weight:700;margin-bottom:22px}
+.split-verse{margin-top:38px}
+@media(max-width:600px){#world-overlay h1{margin-bottom:35px}#world-overlay .world-volume-heading{margin-bottom:22px}#world-overlay .world-prose.world-volume{margin-top:36px}#world-overlay .world-prose.world-title-dedup{margin-top:0}.poison-reading{gap:48px}}
 </style><button id="world-toggle" type="button" aria-label="阅览世界志">世界志</button><button id="skipIntro" class="hidden">跳过序章</button><button id="ts-toggle" class="hidden" type="button" aria-pressed="false" aria-label="开启辨认" data-text="辨认">辨认</button><noscript><p style="color:white;text-align:center;padding:30px">此网页需要 JavaScript，请使用 Safari 或 Chrome 打开，而不是附件预览。</p></noscript><main id="main"><div id="archive"></div><div id="stage"></div><div id="names" class="hidden"></div><div id="hint"></div><button id="next">翻开书页</button><section id="question" class="hidden"><h1>请选择你的系别</h1><div id="choices"></div><div id="detail" class="hidden"></div><p id="result" aria-live="polite"></p><button id="restart">重新阅读</button></section><section id="story" class="hidden"></section></main><script>window.addEventListener("error",function(e){var n=document.getElementById("runtime-error");if(!n){n=document.createElement("p");n.id="runtime-error";n.style.cssText="position:fixed;bottom:0;left:0;right:0;background:#312020;color:white;padding:12px;z-index:99999;font-size:14px";document.body.append(n)}n.textContent="网页运行异常，请尝试在 Safari 或 Chrome 中重新打开。";});</script><script>
 const chunks=[`　束依波是坐在教室后方的灵师中的一个。全身紧绷，左手轻轻挠着右手手背，她眼中满是对前方的那一位奇怪的灵师的警惕，下意识不愿意靠近。
 
@@ -250,9 +268,11 @@ const easter=`束海女，生于圣因500年夏，重生者，原名束海雄，
 男孩：“……”`;
 function mark(el,txt,words){if(!words.length){el.append(document.createTextNode(txt));return}let re=new RegExp('('+words.join('|')+')','g');for(const bit of txt.split(re)){let s=node('span',bit,words.includes(bit)?'word':'');el.append(s)}}
 async function glow(el){let words=[...el.querySelectorAll('.word')];for(const w of words)w.classList.add('lit');let unique=[...new Set(words.map(w=>w.textContent))];for(const k of unique){let w=words.find(w=>w.textContent===k),r=w.getBoundingClientRect(),f=node('div',k==='束姓家族'?'束家':k);f.id='float';f.style.left=r.left+r.width/2+'px';f.style.top=r.top+r.height/2+'px';document.body.append(f);await wait(50);f.style.left='50%';f.style.top='25%';await wait(850);f.style.opacity='0';await wait(350);f.remove()}}
+// Render standalone book/volume names as headings, preserving source strings for collection matching.
+function worldTitleSplit(text){const m=String(text).match(/^([^\r\n]+)\r?\n+([\s\S]*)$/);if(!m)return null;const title=m[1].trim();return /^(?:《[^》]+》|其[一二三四五六七八九十]+\s*[·・]\s*[^。！？]+|卷[首末]\s*[·・]\s*[^。！？]+|无名卷\s*[·・]\s*[^。！？]+)$/.test(title)?{title,body:m[2]}:null}
 function reader(texts,keywords,done){
  screen('reading');const token=readingToken;let current=node('div','','readingtext'),b=action('辨认',()=>{}),idx=0,lit=false,lock=false;story.append(current,b);
- function renderCurrent(){current.replaceChildren();mark(current,texts[idx],keywords);current.style.animation='none';current.style.opacity='';b.style.opacity='';void current.offsetWidth;current.style.animation='arrive .8s both';lit=false;b.textContent=current.querySelector('.word')?'辨认':'继续阅读';window.scrollTo({top:0,behavior:'instant'})}
+ function renderCurrent(){current.replaceChildren();const volume=worldTitleSplit(texts[idx]);if(volume){const heading=node('strong','','story-volume-heading');mark(heading,volume.title,keywords);current.append(heading);mark(current,volume.body,keywords)}else mark(current,texts[idx],keywords);current.style.animation='none';current.style.opacity='';b.style.opacity='';void current.offsetWidth;current.style.animation='arrive .8s both';lit=false;b.textContent=current.querySelector('.word')?'辨认':'继续阅读';window.scrollTo({top:0,behavior:'instant'})}
  b.onclick=async()=>{if(lock||token!==readingToken)return;lock=true;b.disabled=true;if(!lit&&current.querySelector('.word')){await glow(current);if(token!==readingToken)return;lit=true;b.textContent='继续阅读'}else{current.style.animation='none';current.style.transition='opacity .45s ease';current.style.opacity='0';b.style.transition='opacity .45s ease';b.style.opacity='0';await wait(450);if(token!==readingToken)return;idx++;if(idx===texts.length){done();return}renderCurrent();b.style.animation='none';void b.offsetWidth;b.style.animation='arrive .65s both'}lock=false;b.disabled=false};renderCurrent()
 }
 
@@ -1127,9 +1147,19 @@ worldEntry('guild','《二名考》',['《二名考》\n\n'+guildVisible.join('\
 worldEntry('cast','其一 · 铸界录',['其一 · 铸界录\n\n'+splitCast.join('\n\n')],[],'翻页','',true);
 worldEntry('goldOld','其二 · 金阙旧闻',['其二 · 金阙旧闻\n\n'+splitOld.join('\n\n')],[],'翻页','',true);
 worldEntry('goldPoem','《定疆颂》',[splitPoem.join('\n\n'),textPart('世间皆可称量，唯故人不可易金。',true)],[],'翻页','',true);
+worldEntry('goldThird','其三 · 阑界遗诫',["其三 · 阑界遗诫\n\n越数十载，有故人欲出城远游，至阑前而不得过。\n\n吾欲撤之，竟不能。\n\n昔日吾只言不得入，未曾言可以出。\n\n金能成兵，亦能止兵。\n\n阑能拒敌，亦能囚己。\n\n后世执此印者，立界之前，当自问三事。\n\n所拒何人，所护何物，所留何处。\n\n莫至天下皆不可近，而后始知孤身亦在阑中。"],[],'翻页','',true);
+worldEntries["guild"].directoryTitle="冒险者工会";
+worldEntries["cast"].directoryTitle="金君阑 · 铸界录";
+worldEntries["goldOld"].directoryTitle="金君阑 · 金阙旧闻";
+worldEntries["goldThird"].directoryTitle="金君阑 · 阑界遗诫";
+const worldPoemEntry=worldEntries.goldPoem;delete worldEntries.goldPoem;worldEntries.goldPoem=worldPoemEntry;
 const worldRegion={A100:'royal',A481:'poison',A613:'magic',X613:'magic',AZ00:'teacher',X912:'teacher',X100:'east',X376:'murong',X700:'south',Z000:'sea',Z010:'moon',Z020:'tree',Z021:'mountain',Z030:'sun'};
 const worldFaction={[TEACH]:'teacher','我是小皇帝':'royal','我是朝廷二五仔':'royal','重生之绝命毒师':'poison','魔教组织':'magic','东方':'east','东方嫡系':'east','南宫':'south','慕容':'murong','束家':'shu','明月界':'moon','雇佣兵':'merc','冒险者工会':'guild','ABO文中的B型世家':'bFamily'};
-function worldRemember(p){if(worldSeen.has(p.id)||p.secret&&!TS.active)return;worldSeen.add(p.id);try{localStorage.setItem(worldKey,JSON.stringify([...worldSeen]))}catch{}}
+function worldUnlockGoldThird(){if(worldSeen.has('cast:0')&&worldSeen.has('goldOld:0')&&!worldSeen.has('goldThird:0')){worldSeen.add('goldThird:0');return true}return false}
+function worldSave(){try{localStorage.setItem(worldKey,JSON.stringify([...worldSeen]))}catch{}}
+function worldRemember(p){if(worldSeen.has(p.id)||p.secret&&!TS.active)return;worldSeen.add(p.id);worldUnlockGoldThird();worldSave()}
+// Also grant the third volume to readers who collected both before this update.
+if(worldUnlockGoldThird())worldSave();
 const worldNorm=t=>String(t||'').replace(/\s+/g,'');worldParts.forEach(p=>p.norm=worldNorm(p.text));
 // Collect only passages which actually appeared on the story/prologue page, not unseen later pages.
 function worldCollect(){const chunks=[...['stage','archive','story'].map(id=>$(id)).filter(el=>!el.classList.contains('hidden')).map(el=>worldNorm(el.innerText))];for(const p of worldParts){if(p.secret&&!TS.active)continue;if(chunks.some(t=>t.includes(p.norm)))worldRemember(p)}}
@@ -1143,12 +1173,13 @@ function worldOpenFaction(t){worldShow({kind:'faction',id:worldFaction[t],ok:fal
 function worldLibrary(){worldShow({kind:'list'})}
 function worldCanSelect(m,index){if(m.kind!=='region'||!m.ok||m.locked)return false;const p=state(),q={...p,[m.k]:m.v};if(!E.tuples(ctx,q).length){/* Existing form allows later attributes to be re-filtered. */const vals=formOptions(p,m.k);if(!vals.includes(m.v))return false}if(m.id==='teacher')return m.v==='X912'?index===0:index===1;if(m.id==='royal'){const possible=E.tuples(ctx,{...p,[m.k]:m.v});return index===0?possible.some(t=>t.alignment==='中立'):possible.some(t=>t.alignment==='反方'&&t.faction==='轩辕皇室')}return true;}
 function worldSelect(m,index){if(!worldCanSelect(m,index))return;if(m.id==='teacher'&&m.v==='AZ00'&&!m.mainConfirmed){worldMode={...m,mainConfirmed:true};worldRender();return}const sc=window.scrollY;worldClose();setPick(m.k,m.v);third();requestAnimationFrame(()=>window.scrollTo({top:sc,behavior:'instant'}))}
+function worldPassage(p,e,skipTitle=false){const el=node('div','','world-prose'+(e.center?' center':'')+(p.secret?' world-secret':''));const parsed=worldTitleSplit(p.text);if(parsed){el.classList.add('world-volume');if(!skipTitle)el.append(node('h2',parsed.title,'world-volume-heading'));else el.classList.add('world-title-dedup');el.append(node('div',parsed.body,'world-volume-body'));}else el.textContent=p.text;return el}
 function worldRender(){clearTimeout(worldTimer);const epoch=++worldEpoch,m=worldMode;if(!m)return;worldOverlay.replaceChildren();let inner=node('div','','world-inner');worldOverlay.append(inner);let top=node('div','','world-top');const closeLabel=m.kind==='entry'?'返回世界志':'合上';top.append(node('span','','world-status'),action(closeLabel,()=>m.kind==='entry'?worldLibrary():worldClose()));inner.append(top);
- if(m.kind==='list'){inner.append(node('h1','世界志'));const entries=Object.values(worldEntries).filter(e=>e.parts.some(p=>worldSeen.has(p.id)&&(!p.secret||TS.active)));if(!entries.length){inner.append(node('p','尚未收录正文。','world-status'));return}let grid=node('div','','world-list');for(const e of entries)grid.append(action(e.id==='goldPoem'&&TS.active?'《金阙之章》':e.title,()=>worldShow({kind:'entry',id:e.id})));inner.append(grid);return}
- const e=worldEntries[m.id];if(!e){worldClose();return}const archival=m.kind==='entry';if(archival||m.id==='goldPoem')inner.append(node('h1',m.id==='goldPoem'&&TS.active?'《金阙之章》':e.title,m.id==='goldPoem'&&TS.active?'world-secret':''));
+ if(m.kind==='list'){inner.append(node('h1','世界志'));let grid=node('div','','world-list');for(const e of Object.values(worldEntries)){const readable=e.parts.some(p=>worldSeen.has(p.id)&&(!p.secret||TS.active));let b=action(e.id==='goldPoem'&&TS.active&&readable?'《金阙之章》':(e.directoryTitle||e.title),()=>{if(readable)worldShow({kind:'entry',id:e.id})});b.disabled=!readable;grid.append(b)}inner.append(grid);return}
+ const e=worldEntries[m.id];if(!e){worldClose();return}const archival=m.kind==='entry';if(archival&&!e.parts.some(p=>worldSeen.has(p.id)&&(!p.secret||TS.active))){worldMode={kind:'list'};worldRender();return}if(archival||m.id==='goldPoem')inner.append(node('h1',m.id==='goldPoem'&&TS.active?'《金阙之章》':e.title,m.id==='goldPoem'&&TS.active?'world-secret':''));
  if(m.mainConfirmed){inner.append(node('h2','要选择圣因学院主院吗？'));let r=node('div','','world-actions');r.append(action('我知道这个主院并不是教导主任/校长的发展路线，我愿意',()=>worldSelect(m,1)),action('否',worldClose),action('返回',()=>{worldMode={...m,mainConfirmed:false};worldRender()}));inner.append(r);return}
  const parts=e.parts.filter(p=>(!p.secret||TS.active)&&(archival?worldSeen.has(p.id):!p.extra));let i=0;const r=node('div','','world-actions');function finish(){if(epoch!==worldEpoch)return;if(archival){r.append(action('返回世界志',worldLibrary));inner.append(r);return}if(e.question)inner.append(node('h2',e.question));e.options.forEach((t,i)=>{let b=action(t,()=>worldSelect(m,i));b.disabled=!worldCanSelect(m,i);r.append(b)});r.append(action(e.back,worldClose));inner.append(r)}
- function step(){if(epoch!==worldEpoch)return;if(i>=parts.length){worldTimer=setTimeout(finish,archival?200:factionReadingPause);return}const p=parts[i++];let el=node('div',p.text,'world-prose'+(e.center?' center':'')+(p.secret?' world-secret':''));inner.append(el);worldRemember(p);if(p.secret&&!matchMedia('(prefers-reduced-motion: reduce)').matches)splitParticles(el,'#b34755');worldTimer=setTimeout(step,archival?60:matchMedia('(prefers-reduced-motion: reduce)').matches?10:550)}step();}
+ function step(){if(epoch!==worldEpoch)return;if(i>=parts.length){worldTimer=setTimeout(finish,archival?200:factionReadingPause);return}const p=parts[i++];let el=worldPassage(p,e,archival&&worldTitleSplit(p.text)?.title===e.title);inner.append(el);worldRemember(p);if(p.secret&&!matchMedia('(prefers-reduced-motion: reduce)').matches)splitParticles(el,'#b34755');worldTimer=setTimeout(step,archival?60:matchMedia('(prefers-reduced-motion: reduce)').matches?10:550)}step();}
 $('world-toggle').onclick=()=>worldOverlay.hidden?worldLibrary():worldClose();window.addEventListener('sy-vision-change',()=>{if(worldMode)worldRender();worldCollect()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!worldOverlay.hidden)worldClose()});
 
 // Make the original final profile editable without altering its prose/layout.
