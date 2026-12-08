@@ -1129,6 +1129,8 @@ worldEntry('moon','明月界',[...natureTexts['明月界'],textPart(moonLast,fal
 worldEntry('sun','金日原',natureTexts['金日原'],['是的，我和主角一样喜欢这个地方'],'再看看','你喜欢这个地方吗？',true);
 worldEntry('tree','圣岸梧桐',[...yuwenTexts,textPart(yuwenLast,false,true)],['我愿意等它再逢春'],'我只是路过此地','倘若还有一枝梧桐，你愿意守着它吗？',true);
 worldEntry('mountain','琅玹山',[...mountainTexts,textPart(mountainDescendant,false,true),textPart(mountainTourist,false,true)],['是的，我想几辈子住在这里'],'不，我只想来这旅游','你喜欢这个地方吗',true);
+// Display the colophon last while retaining the original collection IDs.
+worldEntries.mountain.parts.push(worldEntries.mountain.parts.splice(2,1)[0]);
 worldEntry('thunder','春雷',[thunderText],[],'返回', '',true);
 worldEntry('sea','无尽海',[oceanText],['是'],'否','想出生在无尽海吗？');
 worldEntry('shu','束家',[familyText.split('\n\n').slice(1).join('\n\n')],['是'],'否','想加入束家吗？');
